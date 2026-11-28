@@ -43,11 +43,16 @@ tasks:
     cmds:
       - dprint fmt
       - go fmt ./...
+  fix:
+    cmds:
+      - go fix ./...
   lint:
     # go fmt does not have option for no effect - https://github.com/golang/go/issues/41189
     cmds:
       - dprint check
       - go vet ./...
+      - go fix -diff ./...
+      - go mod tidy -diff
       - goreleaser check
       - typos . .github
       - zizmor .
