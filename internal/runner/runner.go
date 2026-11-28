@@ -2,7 +2,8 @@ package runner
 
 import (
 	"bufio"
-	"encoding/json"
+	"encoding/json/jsontext"
+	"encoding/json/v2"
 	"io"
 	"os/exec"
 	"regexp"
@@ -74,8 +75,8 @@ func DryRun(r io.Reader, prefix *regexp.Regexp, skipBy string) (Result, error) {
 		def := new(Definition)
 		totalCount += 1
 
-		dec := json.NewDecoder(strings.NewReader(jsonStr))
-		err := dec.Decode(def)
+		dec := jsontext.NewDecoder(strings.NewReader(jsonStr))
+		err := json.UnmarshalDecode(dec, def)
 		if err != nil {
 			return Result{}, xerrors.Errorf("%d: Unmarsharing `%s` as JSON has been failed, check the given prefix: %w", lineNumber, jsonStr, err)
 		}

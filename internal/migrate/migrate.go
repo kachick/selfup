@@ -2,7 +2,7 @@ package migrate
 
 import (
 	"bufio"
-	"encoding/json"
+	"encoding/json/v2"
 	"io/fs"
 	"os"
 	"strings"
@@ -11,8 +11,8 @@ import (
 type V1Schema struct {
 	Extract   string   `json:"extract"`
 	Command   []string `json:"replacer"`
-	Nth       int      `json:"nth,omitempty"`
-	Delimiter string   `json:"delimiter,omitempty"`
+	Nth       int      `json:"nth,omitzero"`
+	Delimiter string   `json:"delimiter,omitzero"`
 }
 
 type BetaSchema struct {
