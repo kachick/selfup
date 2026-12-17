@@ -33,7 +33,7 @@ buildGo127Module (finalAttrs: {
   ];
 
   # When updating go.mod or go.sum, update this sha together with `nix-update selfup --version=skip --flake`
-  vendorHash = "sha256-qicU063Vv577LXGzKZ3o3Sy/JbHqf2Rf8jRHmZ7c3ds=";
+  vendorHash = "sha256-7PPR//6hPaGOH4qbF8ljCwfQFmuHqBOoCd2TIPJBPr0=";
 
   # https://github.com/kachick/times_kachick/issues/316
   env.CGO_ENABLED = "0";
