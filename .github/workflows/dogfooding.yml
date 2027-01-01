@@ -26,4 +26,4 @@ jobs:
       - uses: dprint/check@84bad67496489d795764b52b60d0667746b2961f # v2.7
         with:
           cache: true
-          dprint-version: '0.65.0' # selfup { "extract": "\\d[^']+", "replacer": ["dprint", "--version"], "nth": 2 }
+          dprint-version: '0.67.2' # selfup { "extract": "\\d[^']+", "replacer": ["dprint", "--version"], "nth": 2 }
